@@ -1,0 +1,38 @@
+package net.REST.LMS.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "borrowRecords")
+public class BorrowRecord {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+
+    private LocalDate issueDate;
+    @Column(nullable = false)
+    private LocalDate dueDate;
+
+
+    private LocalDate returnDate;
+
+    @ManyToOne
+    @JoinColumn(name="book_id", nullable=false)
+    private Book book;
+
+    @ManyToOne
+    @JoinColumn(name = "member_id", nullable=false)
+    private Member member;
+}
